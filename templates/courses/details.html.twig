@@ -1,0 +1,107 @@
+
+
+{% extends 'base.html.twig' %}
+
+
+{% block title %}{{ course.title }} - Pixel Academy{% endblock %}
+
+{% block body %}
+    <section class="max-w-6xl mx-auto px-4 py-10">
+
+        <a href="{{ path('app_courses') }}" class="btn btn-ghost btn-sm mb-4">&larr; Retour aux quêtes</a>
+
+        <h1 class="font-display text-3xl lg:text-4xl font-bold tracking-wide mb-8">{{ course.title }}</h1>
+
+        <div class="tabs tabs-lift [--tab-border-color:var(--color-secondary)]">
+
+            {# ===== Onglet 1 : Profile ===== #}
+            <input type="radio" name="course_tabs" class="tab" aria-label="Profile" checked="checked">
+            <div class="tab-content bg-base-300 border-secondary rounded-box p-6">
+                <div class="flex flex-col md:flex-row gap-8">
+
+                    {# Image à gauche #}
+                    <div class="md:w-5/12">
+                        {% if course.image %}
+                            <img
+                                src="{{ asset('images/courses/' ~ course.image) }}"
+                                alt="{{ course.title }}"
+                                class="w-full h-64 object-cover rounded-box"
+                            >
+                        {% else %}
+                            <div class="w-full h-64 rounded-box bg-secondary flex items-center justify-center">
+                                <span class="font-pixel text-sm text-white">{{ course.category.name|upper }}</span>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    {# Description et informations à droite #}
+                    <div class="md:w-7/12">
+                        <h2 class="text-xl font-bold mb-2">Description</h2>
+                        <p class="mb-6">{{ course.shortDescription }}</p>
+
+                        <h2 class="text-xl font-bold mb-2">Informations</h2>
+                        <ul class="space-y-2">
+                            <li><strong>Prix :</strong> {{ course.price }} €</li>
+                            <li><strong>Durée :</strong> {{ course.duration }}</li>
+                            <li><strong>Catégorie :</strong> {{ course.category.name }}</li>
+                            <li><strong>Ajouté le :</strong> {{ course.createdAt|date('d/m/Y') }}</li>
+                            <li>
+                                <strong>Niveau :</strong>
+                                <span class="tooltip" data-tip="{{ course.level.prerequisite }}">
+                                    <span class="badge badge-info font-bold">{{ course.level.name }}</span>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {# ===== Onglet 2 : Détail ===== #}
+            <input type="radio" name="course_tabs" class="tab" aria-label="Détail">
+            <div class="tab-content bg-base-300 border-secondary rounded-box p-6">
+                <h2 class="text-xl font-bold mb-4">Description complète</h2>
+                <p class="leading-relaxed whitespace-pre-line mb-6">{{ course.description }}</p>
+
+                {% if course.program %}
+                    <a href="#" class="btn btn-primary">Télécharger le programme</a>
+                {% else %}
+                    <span class="badge badge-ghost">Programme PDF bientôt disponible</span>
+                {% endif %}
+            </div>
+
+            {# ===== Onglet 3 : Commentaires (étape 5) ===== #}
+            <input type="radio" name="course_tabs" class="tab" aria-label="Commentaires">
+            <div class="tab-content bg-base-300 border-secondary rounded-box p-6">
+                {% set comments = course.comments|filter(c => c.isActive) %}
+
+                {% if comments|length > 0 %}
+                    <div class="space-y-4">
+                        {% for comment in comments %}
+                            <div class="card bg-base-200 border border-base-content/20">
+                                <div class="card-body p-4">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-bold">
+                                            {{ comment.user.firstName }} {{ comment.user.lastName|first }}.
+                                        </span>
+                                        <span class="text-sm opacity-60">{{ comment.createdAt|date('d/m/Y') }}</span>
+                                    </div>
+                                    <p class="text-sm">Note : {{ comment.rating }}/5</p>
+                                    <p>{{ comment.content }}</p>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="opacity-70">Aucun avis pour l'instant. Sois le premier à donner le tien !</p>
+                {% endif %}
+            </div>
+
+            {# ===== Onglet 4 : Poster un commentaire (étape 5) ===== #}
+            <input type="radio" name="course_tabs" class="tab" aria-label="Postez un commentaire">
+            <div class="tab-content bg-base-300 border-secondary rounded-box p-6">
+                <p>Le formulaire de commentaire arrive bientôt.</p>
+            </div>
+
+        </div>
+    </section>
+{% endblock %}

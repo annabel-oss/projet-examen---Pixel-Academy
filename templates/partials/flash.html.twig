@@ -1,0 +1,5 @@
+{% for type, messages in app.flashes %}
+    {% for message in messages %}
+        <div class="alert alert-{{ type }} max-w-3xl mx-auto mt-6">{{ message }}</div>
+    {% endfor %}
+{% endfor %}

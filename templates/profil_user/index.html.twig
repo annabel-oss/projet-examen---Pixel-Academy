@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+
+
+{% block title %}Mon profil - Pixel Academy{% endblock %}
+
+{% block body %}
+<div class="max-w-3xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold mb-6">Mon profil</h1>
+    
+    {# Carte d'identité #}
+    <div class="card bg-base-200 border-2 border-base-300">
+        <div class="card-body flex-row items-center gap-6">
+
+            <div class="avatar avatar-placeholder">
+                <div class="bg-primary text-primary-content w-24 rounded-full">
+                    <span class="text-3xl">{{ app.user.firstName|first|upper }}</span>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="card-title">{{ app.user.firstName }} {{ app.user.lastName }}</h2>
+                <p class="opacity-80">{{ app.user.email }}</p>
+                <p class="text-sm opacity-60">
+                    Membre depuis le {{ app.user.createdAt|date('d/m/Y') }}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    {# Actions #}
+    <div class="flex flex-wrap gap-3 mt-6">
+        <a href="{{ path('app_profil_edit') }}" class="btn btn-primary">Modifier mon profil</a>
+        <a href="{{ path('app_profil_password') }}" class="btn btn-outline btn-primary">Changer mon mot de passe</a>
+    </div>
+
+    {# Emplacement pour plus tard #}
+    <div class="card bg-base-200 border-2 border-base-300 mt-8">
+        <div class="card-body">
+            <h2 class="card-title">Mes cours</h2>
+            <p class="opacity-70">Tu n'es inscrit à aucun cours pour l'instant.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

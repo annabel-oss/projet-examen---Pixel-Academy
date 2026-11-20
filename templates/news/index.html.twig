@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}News - Pixel Academy{% endblock %}
+
+{% block body %}
+<div class="max-w-6xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold mb-6">Actualités</h1>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {% for item in news %}
+            <div class="card bg-base-100 border-2 border-base-300 shadow-md">
+                <div class="card-body">
+                    <span class="badge badge-primary badge-sm">{{ item.createdAt|date('d/m/Y') }}</span>
+                    <h2 class="card-title">{{ item.name }}</h2>
+                    <p>{{ item.content|slice(0, 100) }}…</p>
+                    <div class="card-actions justify-end">
+                        <button class="btn btn-primary btn-sm"
+                                onclick="document.getElementById('modal-{{ item.id }}').showModal()">
+                            Lire la suite
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <dialog id="modal-{{ item.id }}" class="modal">
+                <div class="modal-box">
+                    <h3 class="text-xl font-bold">{{ item.name }}</h3>
+                    <p class="text-sm opacity-70 mb-4">{{ item.createdAt|date('d/m/Y') }}</p>
+                    <p>{{ item.content }}</p>
+                    <div class="modal-action">
+                        <form method="dialog"><button class="btn">Fermer</button></form>
+                    </div>
+                </div>
+                <form method="dialog" class="modal-backdrop"><button>fermer</button></form>
+            </dialog>
+        {% endfor %}
+    </div>
+</div>
+{% if pages > 1 %}
+    <div class="join flex justify-center mt-10">
+        {% for i in 1..pages %}
+            <a href="{{ path('app_news', {page: i}) }}"
+               class="join-item btn {{ i == page ? 'btn-active btn-primary' : '' }}">
+                {{ i }}
+            </a>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}

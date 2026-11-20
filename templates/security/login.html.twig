@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - Pixel Academy{% endblock %}
+
+{% block body %}
+<div class="flex min-h-150 w-full">
+
+    {# Colonne gauche : décor (cachée sur mobile) #}
+    <div class="w-full hidden md:flex items-center justify-center bg-secondary">
+        <img src="{{ asset('image/form-connexion.jpg') }}" alt="Illustration d'enfants dans une classe de gaming" class="w-full h-full object-cover">
+    </div>
+
+    {# Colonne droite : formulaire #}
+    <div class="w-full flex flex-col items-center justify-center py-10">
+
+        <form method="post" class="md:w-96 w-80 flex flex-col items-center justify-center">
+            <h1 class="text-4xl font-medium">Connexion</h1>
+            <p class="text-sm opacity-70 mt-3">Content de te revoir ! Connecte-toi pour continuer.</p>
+
+            {% if error %}
+                <div class="alert alert-error w-full mt-6">
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                </div>
+            {% endif %}
+
+            {% if app.user %}
+                <div class="alert alert-info w-full mt-6">
+                    Tu es connecté en tant que {{ app.user.userIdentifier }}.
+                    <a href="{{ path('app_logout') }}" class="link">Déconnexion</a>
+                </div>
+            {% endif %}
+
+            {# Email #}
+            <div class="flex items-center mt-8 w-full border border-base-content/30 h-12 rounded-full overflow-hidden pl-6 gap-2">
+                <svg width="16" height="11" viewBox="0 0 16 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M0 .55.571 0H15.43l.57.55v9.9l-.571.55H.57L0 10.45zm1.143 1.138V9.9h13.714V1.69l-6.503 4.8h-.697zM13.749 1.1H2.25L8 5.356z" fill="currentColor"/>
+                </svg>
+                <input type="email" name="_username" id="username" value="{{ last_username }}"
+                       placeholder="Email" autocomplete="email" required autofocus
+                       class="bg-transparent outline-none text-sm w-full h-full">
+            </div>
+
+            {# Mot de passe #}
+            <div class="flex items-center mt-6 w-full border border-base-content/30 h-12 rounded-full overflow-hidden pl-6 gap-2">
+                <svg width="13" height="17" viewBox="0 0 13 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13 8.5c0-.938-.729-1.7-1.625-1.7h-.812V4.25C10.563 1.907 8.74 0 6.5 0S2.438 1.907 2.438 4.25V6.8h-.813C.729 6.8 0 7.562 0 8.5v6.8c0 .938.729 1.7 1.625 1.7h9.75c.896 0 1.625-.762 1.625-1.7zM4.063 4.25c0-1.406 1.093-2.55 2.437-2.55s2.438 1.144 2.438 2.55V6.8H4.061z" fill="currentColor"/>
+                </svg>
+                <input type="password" name="_password" id="password"
+                       placeholder="Mot de passe" autocomplete="current-password" required
+                       class="bg-transparent outline-none text-sm w-full h-full">
+            </div>
+
+            {# Jeton de sécurité : à garder tel quel #}
+            <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+            <button type="submit" class="btn btn-primary mt-8 w-full h-11 rounded-full">
+                Se connecter
+            </button>
+
+            <p class="text-sm opacity-80 mt-4">
+                Pas encore de compte ? <a class="link link-primary" href="{{ path('app_register') }}">S'inscrire</a>
+            </p>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,3 +1,43 @@
-body {
-    background-color: skyblue;
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* Nos polices : on pourra écrire font-pixel dans le HTML */
+@theme {
+    --font-sans: "Nunito", sans-serif;
+    --font-display: "Fredoka", sans-serif;
+    --font-pixel: "Press Start 2P", monospace;
+}
+
+/* Notre thème gaming */
+@plugin "daisyui/theme" {
+    name: "pixel";
+    default: true;
+    color-scheme: dark;
+
+    --color-base-100: #15123b;
+    --color-base-200: #0f0c2e;
+    --color-base-300: #1f1a55;
+    --color-base-content: #ffffff;
+
+    --color-primary: #b8ff3d;
+    --color-primary-content: #15123b;
+    --color-secondary: #6d3df0;
+    --color-secondary-content: #ffffff;
+    --color-accent: #ff4fa3;
+    --color-accent-content: #15123b;
+    --color-neutral: #1f1a55;
+    --color-neutral-content: #ffffff;
+
+    --color-info: #35e8db;
+    --color-info-content: #15123b;
+    --color-success: #b8ff3d;
+    --color-success-content: #15123b;
+    --color-warning: #ffd43b;
+    --color-warning-content: #15123b;
+    --color-error: #ff4fa3;
+    --color-error-content: #15123b;
+
+    --radius-box: 1.25rem;
+    --radius-field: 1rem;
+    --radius-selector: 9999px;
 }
