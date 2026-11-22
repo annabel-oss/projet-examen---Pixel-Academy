@@ -17,10 +17,13 @@
     <section class="max-w-7xl mx-auto px-4 pb-8">
         <div class="flex flex-wrap gap-3">
             <a href="{{ path('app_courses') }}" class="btn {{ activeCategory is null ? 'btn-primary' : 'btn-outline btn-primary' }}">
-            Toutes</a>
+                {{ ux_icon('lucide:layout-grid', { class: 'size-4' }) }}
+                Toutes
+            </a>
             {% for category in categories %}
                 <a href="{{ path('app_courses_category', {slug: category.slug}) }}" class="btn {{ activeCategory and activeCategory.id == category.id ? 'btn-secondary' : 'btn-outline btn-secondary' }}">
-                {{ category.name }}</a>
+                    {{ category.name }}
+                </a>
             {% endfor %}
         </div>
     </section>
@@ -36,31 +39,74 @@
 
     <section class="max-w-7xl mx-auto px-4 pb-20">
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {% for course in courses %}
-                <div class="card bg-base-300 border-2 border-secondary/40 shadow-md overflow-hidden">
-                    <div class="h-36 flex items-center justify-center {{ categoryColors[course.category.slug]|default('bg-secondary text-white') }}">
-                        <span class="font-pixel text-sm">{{ course.category.name|upper }}</span>
-                    </div>
-                    <div class="card-body">
-                        <div class="flex flex-wrap gap-2">
-                            {% if course.level.name == 'Débutant' %}
-                                <span class="badge badge-info font-bold">{{ course.level.name }}</span>
-                            {% else %}
-                                <span class="badge badge-accent font-bold">{{ course.level.name }}</span>
-                            {% endif %}
-                            <span class="badge badge-warning font-bold">{{ course.duration }}</span>
-                        </div>
-                        <h3 class="card-title">{{ course.title }}</h3>
-                        <p class="opacity-80 ">{{ course.shortDescription }}</p>
-                        <p class="font-bold text-primary text-lg">{{ course.price }} €</p>
-                        <div class="card-actions mt-2">
-                            <a href="{{ path('app_course', {slug: course.slug}) }}" class="btn btn-secondary btn-block">Voir le cours</a>
 
+            {% for course in courses %}
+                {# Lien global : toute la carte est cliquable #}
+                <a
+                    href="{{ path('app_course', {slug: course.slug}) }}"
+                    class="card bg-base-300 border-2 border-secondary/40 shadow-md overflow-hidden
+                           transition-all duration-200 hover:-translate-y-1 hover:border-secondary hover:shadow-xl group"
+                >
+                    {# ----- Zone visuelle : image si dispo, sinon bloc couleur ----- #}
+                    <figure class="relative h-40">
+                        {% if course.image %}
+                            <img
+                                src="{{ asset('images/courses/' ~ course.image) }}"
+                                alt="{{ course.title }}"
+                                class="w-full h-full object-cover"
+                            >
+                        {% else %}
+                            <div class="w-full h-full flex items-center justify-center {{ categoryColors[course.category.slug]|default('bg-secondary text-white') }}">
+                                <span class="font-pixel text-sm">{{ course.category.name|upper }}</span>
+                            </div>
+                        {% endif %}
+
+                        {# Badges posés sur le visuel #}
+                        <span class="absolute top-3 left-3 badge badge-info font-bold border-none shadow">
+                            {{ course.level.name }}
+                        </span>
+                        <span class="absolute top-3 right-3 badge border border-white/30 bg-black/40 text-white backdrop-blur-sm">
+                            {{ course.category.name }}
+                        </span>
+                    </figure>
+
+                    <div class="card-body">
+                        <h3 class="card-title text-lg leading-tight">
+                            {{ course.title }}
+                        </h3>
+                        <p class="opacity-70 text-sm line-clamp-2 min-h-10">{{ course.shortDescription }}</p>
+
+                        {# Durée en info discrète plutôt qu'en badge warning #}
+                        <div class="flex items-center gap-1.5 text-sm opacity-70">
+                            {{ ux_icon('lucide:clock', { class: 'size-4' }) }}
+                            {{ course.duration }}
                         </div>
+                    </div>
+
+                    {# ----- Pied de carte : prix + action ----- #}
+                    <div class="px-6 pb-6 mt-auto">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-2xl font-extrabold text-secondary">{{ course.price }} €</span>
+                            <span class="text-sm opacity-60 group-hover:text-secondary transition-colors inline-flex items-center gap-1">
+                                Plus d'infos
+                                {{ ux_icon('lucide:arrow-right', { class: 'size-4 transition-transform group-hover:translate-x-0.5' }) }}
+                            </span>
+                        </div>
+                        <div class="btn btn-secondary btn-block">
+                            {{ ux_icon('lucide:gamepad-2', { class: 'size-5' }) }}
+                            Voir la quête
+                        </div>
+                    </div>
+                </a>
+            {% else %}
+                {# État vide soigné #}
+                <div class="col-span-full card bg-base-300 border border-base-content/20">
+                    <div class="card-body items-center py-12 text-center">
+                        <div class="text-5xl mb-2">🎮</div>
+                        <p class="text-xl font-bold">Aucune quête trouvée</p>
+                        <p class="opacity-70">Reviens bientôt, de nouvelles aventures arrivent !</p>
                     </div>
                 </div>
-            {% else %}
-                <p class="text-xl">Aucun cours pour le moment.</p>
             {% endfor %}
         </div>
     </section>

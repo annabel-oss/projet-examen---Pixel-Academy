@@ -258,4 +258,24 @@ class Course
 
         return $this;
     }
+     public function getActiveComments(): Collection
+    {
+        return $this->comments->filter(fn (Comment $comment) => $comment->isActive());
+    }
+
+    public function getAverageRating(): ?float
+    {
+        $comments = $this->getActiveComments();
+
+        if ($comments->isEmpty()) {
+            return null;
+        }
+
+        $total = 0;
+        foreach ($comments as $comment) {
+            $total += $comment->getRating();
+        }
+
+        return round($total / $comments->count(), 1);
+    }
 }

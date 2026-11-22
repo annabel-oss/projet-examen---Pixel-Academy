@@ -1,0 +1,17 @@
+{# value : une note de 0 à 5, entière ou décimale #}
+<div class="relative inline-flex w-fit self-start">
+    {# Dessous : 5 étoiles grises (la partie « vide ») #}
+    <div class="flex text-base-content/25">
+        {% for i in 1..5 %}
+            {{ ux_icon('heroicons:star-solid', {class: 'size-6 shrink-0'}) }}
+        {% endfor %}
+    </div>
+
+    {# Dessus : 5 étoiles jaunes, coupées à la largeur de la note #}
+    <div class="absolute inset-y-0 left-0 flex overflow-hidden text-warning"
+         style="width: {{ (value / 5 * 100)|round(1) }}%">
+        {% for i in 1..5 %}
+            {{ ux_icon('heroicons:star-solid', {class: 'size-6 shrink-0'}) }}
+        {% endfor %}
+    </div>
+</div>

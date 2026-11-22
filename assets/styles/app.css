@@ -41,3 +41,25 @@
     --radius-field: 1rem;
     --radius-selector: 9999px;
 }
+/*
+faire disparaître les flash messages après quelques secondes*/
+ 
+@keyframes flash-hide {
+    from {
+        opacity: 1;
+        max-height: 10rem;
+    }
+    to {
+        opacity: 0;
+        max-height: 0;
+        margin: 0;
+        padding: 0;
+        border-width: 0;
+        visibility: hidden;
+    }
+}
+
+.flash-auto-hide {
+    overflow: hidden;
+    animation: flash-hide 5s step-end forwards;
+}

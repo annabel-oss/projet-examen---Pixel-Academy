@@ -3,7 +3,7 @@
 {% extends 'base.html.twig' %}
 
 
-{% block title %}{{ course.title }} - Pixel Academy{% endblock %}
+{% block title %}{{ course.title }}- Pixel Academy{% endblock %}
 
 {% block body %}
     <section class="max-w-6xl mx-auto px-4 py-10">
@@ -15,7 +15,8 @@
         <div class="tabs tabs-lift [--tab-border-color:var(--color-secondary)]">
 
             {# ===== Onglet 1 : Profile ===== #}
-            <input type="radio" name="course_tabs" class="tab" aria-label="Profile" checked="checked">
+            <input type="radio" name="course_tabs" class="tab" aria-label="Profile"
+       {{ activeTab == 'profile' ? 'checked' : '' }}>
             <div class="tab-content bg-base-300 border-secondary rounded-box p-6">
                 <div class="flex flex-col md:flex-row gap-8">
 
@@ -52,12 +53,26 @@
                                 </span>
                             </li>
                         </ul>
+                        {# Note moyenne des élèves #}
+                        <div class="mt-6">
+                            <h2 class="text-xl font-bold mb-2">Note des élèves</h2>
+                            {% if course.averageRating %}
+                                <div class="flex items-center gap-2">
+                                    {% include 'partials/stars.html.twig' with {value: course.averageRating} %}
+                                    <span class="font-bold">{{ course.averageRating }}/5</span>
+                                    <span class="text-sm opacity-70">({{ course.activeComments|length }} avis)</span>
+                                </div>
+                            {% else %}
+                                <p class="text-sm opacity-70">Pas encore d'avis</p>
+                            {% endif %}
+                        </div>
                     </div>
+                    
                 </div>
             </div>
 
             {# ===== Onglet 2 : Détail ===== #}
-            <input type="radio" name="course_tabs" class="tab" aria-label="Détail">
+            <input type="radio" name="course_tabs" class="tab" aria-label="Détail" {{ activeTab == 'detail' ? 'checked' : '' }}>
             <div class="tab-content bg-base-300 border-secondary rounded-box p-6">
                 <h2 class="text-xl font-bold mb-4">Description complète</h2>
                 <p class="leading-relaxed whitespace-pre-line mb-6">{{ course.description }}</p>
@@ -69,10 +84,12 @@
                 {% endif %}
             </div>
 
-            {# ===== Onglet 3 : Commentaires (étape 5) ===== #}
-            <input type="radio" name="course_tabs" class="tab" aria-label="Commentaires">
+            
+            {# ===== Onglet 3 : Commentaires ===== #}
+            <input type="radio" name="course_tabs" class="tab" aria-label="Commentaires" {{ activeTab == 'comments' ? 'checked' : '' }}>
             <div class="tab-content bg-base-300 border-secondary rounded-box p-6">
-                {% set comments = course.comments|filter(c => c.isActive) %}
+
+                {% set comments = course.activeComments %}
 
                 {% if comments|length > 0 %}
                     <div class="space-y-4">
@@ -85,7 +102,9 @@
                                         </span>
                                         <span class="text-sm opacity-60">{{ comment.createdAt|date('d/m/Y') }}</span>
                                     </div>
-                                    <p class="text-sm">Note : {{ comment.rating }}/5</p>
+
+                                    {% include 'partials/stars.html.twig' with {value: comment.rating} %}
+
                                     <p>{{ comment.content }}</p>
                                 </div>
                             </div>
@@ -94,12 +113,47 @@
                 {% else %}
                     <p class="opacity-70">Aucun avis pour l'instant. Sois le premier à donner le tien !</p>
                 {% endif %}
+
             </div>
 
-            {# ===== Onglet 4 : Poster un commentaire (étape 5) ===== #}
-            <input type="radio" name="course_tabs" class="tab" aria-label="Postez un commentaire">
+            
+            {# ===== Onglet 4 : Poster un commentaire ===== #}
+            <input
+                type="radio"
+                name="course_tabs"
+                class="tab"
+                aria-label="Postez un commentaire"
+                {{ activeTab == 'form' ? 'checked' : '' }}
+            >
             <div class="tab-content bg-base-300 border-secondary rounded-box p-6">
-                <p>Le formulaire de commentaire arrive bientôt.</p>
+
+                {% if not app.user %}
+                    <p>Tu dois être connecté pour donner ton avis.</p>
+                    <a href="{{ path('app_login') }}" class="btn btn-primary mt-3">Se connecter</a>
+
+                {% elseif alreadyCommented %}
+                    <div class="alert alert-info">Tu as déjà donné ton avis sur ce cours. Merci !</div>
+
+                {% else %}
+                    {{ form_start(commentForm) }}
+
+                        <div class="mb-4">
+                            <p class="font-bold mb-2">Ta note</p>
+                            <div class="rating rating-lg">
+                                {% for choice in commentForm.rating %}
+                                    {{ form_widget(choice, {attr: {class: 'mask mask-star-2 bg-warning', 'aria-label': choice.vars.label}}) }}
+                                {% endfor %}
+                            </div>
+                            {{ form_errors(commentForm.rating) }}
+                        </div>
+
+                        {{ form_row(commentForm.content) }}
+
+                        <button type="submit" class="btn btn-primary mt-2">Publier mon avis</button>
+
+                    {{ form_end(commentForm) }}
+                {% endif %}
+
             </div>
 
         </div>
