@@ -1,0 +1,26 @@
+{% set route = app.current_route %}
+
+<aside class="w-60 min-h-screen bg-base-100 border-r border-base-300 p-4">
+    <ul class="menu w-full gap-1">
+        <li>
+            <a href="#" class="{{ route starts with 'app_admin_course' ? 'menu-active' : '' }}">
+                {{ ux_icon('lucide:book-open', {class: 'size-5'}) }} Les cours
+            </a>
+        </li>
+        <li>
+            <a href="#" class="{{ route starts with 'app_admin_news' ? 'menu-active' : '' }}">
+                {{ ux_icon('lucide:newspaper', {class: 'size-5'}) }} Les actualités
+            </a>
+        </li>
+        <li>
+            <a href="{{ path('app_admin_user') }}" class="{{ route starts with 'app_admin_user' ? 'menu-active' : '' }}">
+                {{ ux_icon('lucide:users', {class: 'size-5'}) }} Les utilisateurs
+            </a>
+        </li>
+        <li>
+            <a href="{{ path('app_admin_comment') }}" class="{{ route starts with 'app_admin_comment' ? 'menu-active' : '' }}">
+                {{ ux_icon('lucide:message-square', {class: 'size-5'}) }} Les commentaires
+            </a>
+        </li>
+    </ul>
+</aside>

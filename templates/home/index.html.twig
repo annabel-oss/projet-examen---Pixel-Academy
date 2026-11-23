@@ -62,7 +62,7 @@
                     </div>
                     <div class="card-body">
                         <div class="flex gap-2">
-                            {% if course.level == 'Débutant' %}
+                            {% if course.level.name == 'Débutant' %}
                                 <span class="badge badge-info font-bold">{{ course.level.name }}</span>
                             {% else %}
                                 <span class="badge badge-accent font-bold">{{ course.level.name }}</span>
@@ -95,7 +95,7 @@
             <h3 class="card-title">{{ item.name }}</h3>
             <p class="opacity-80">{{ item.content|slice(0, 80) }}…</p>
             <a href="{{ path('app_news') }}" class="link link-primary font-bold mt-2">Lire la suite</a>
-            
+
         </div>
     </div>
 {% endfor %}

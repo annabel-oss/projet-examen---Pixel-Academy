@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html>
+
+<html lang="fr">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport">
         <title>{% block title %}Welcome!{% endblock %}</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -15,17 +17,17 @@
         {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
         {% if frankenphp_hot_reload %}
             <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-            <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
+            <script src=" https://cdn.jsdelivr.net/npm/idiomorph"></script>
             <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
         {% endif %}
     </head>
-    
-    
-    <body class="bg-base-100 text-base-content font-sans min-h-screen flex flex-col">
+
+
+    <body data-theme="pixel" class="bg-base-100 text-base-content font-sans min-h-screen flex flex-col">
         {% include 'partials/navbar.html.twig' %}
         <main class="grow">
             {% include 'partials/flash.html.twig' %}
-  
+
             {% block body %}{% endblock %}
         </main>
         {% include 'partials/footer.html.twig' %}

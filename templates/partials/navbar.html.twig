@@ -12,7 +12,7 @@
                     <li><a href="{{ path('app_courses') }}">Cours</a></li>
                     <li><a href="{{ path('app_news') }}">Actualités</a></li>
                     <li><a href="{{ path('app_contact') }}">Contact</a></li>
-                    
+
                 </ul>
             </div>
 
@@ -29,11 +29,11 @@
                 <li><a href="{{ path('app_courses') }}">Cours</a></li>
                 <li><a href="{{ path('app_news') }}">Actualités</a></li>
                 <li><a href="{{ path('app_contact') }}">Contact</a></li>
-                
+
             </ul>
         </div>
 
-        
+
         {# Droite : menu du compte #}
 <div class="navbar-end">
     <div class="dropdown dropdown-end">
@@ -48,7 +48,7 @@
             {% if app.user %}
                 <li class="menu-title">{{ app.user.firstName }} {{ app.user.lastName }}</li>
                 {% if is_granted('ROLE_ADMIN') %}
-                    <li><a href="#">Administration</a></li>
+                    <li><a href="{{ path('app_admin_user') }}">Administration</a></li>
                 {% endif %}
                 <li><a href="{{ path('app_profil_user') }}">Mon profil</a></li>
                 <li><a href="{{ path('app_logout') }}">Déconnexion</a></li>

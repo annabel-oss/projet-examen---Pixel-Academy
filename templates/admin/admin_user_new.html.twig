@@ -1,0 +1,14 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Admin - Nouvel utilisateur{% endblock %}
+
+{% block body %}
+    <div class="max-w-md mx-auto bg-base-100 rounded-box p-6">
+        <h1 class="text-2xl font-bold mb-6">Nouvel utilisateur</h1>
+        {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button type="submit" class="btn btn-primary mt-2">Ajouter</button>
+        <a href="{{ path('app_admin_user') }}" class="btn btn-ghost mt-2">Annuler</a>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

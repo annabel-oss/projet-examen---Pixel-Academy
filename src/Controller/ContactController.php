@@ -46,5 +46,5 @@ final class ContactController extends AbstractController
         ]);
     }
 }
-    
+
 

@@ -18,7 +18,7 @@ final class ProfilUserController extends AbstractController
     {
         return $this->render('profil_user/index.html.twig', []);
     }
-    
+
     #[Route('/profil/edit', name: 'app_profil_edit')]
     public function edit(Request $request, EntityManagerInterface $entityManager): Response
     {

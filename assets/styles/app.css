@@ -1,5 +1,8 @@
 @import "tailwindcss";
-@plugin "daisyui";
+@plugin "daisyui" {
+    themes: light, dark, dim;
+}
+
 
 /* Nos polices : on pourra écrire font-pixel dans le HTML */
 @theme {
@@ -43,7 +46,7 @@
 }
 /*
 faire disparaître les flash messages après quelques secondes*/
- 
+
 @keyframes flash-hide {
     from {
         opacity: 1;

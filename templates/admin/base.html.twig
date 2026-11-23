@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Administration{% endblock %} - Pixel Academy</title>
+
+    {% block stylesheets %}{% endblock %}
+
+    {% block javascripts %}
+        {% block importmap %}{{ importmap('app') }}{% endblock %}
+    {% endblock %}
+</head>
+<body data-theme="dim" class="min-h-screen bg-base-200">
+
+{% include 'admin/partials/navbar.html.twig' %}
+
+<div class="flex">
+    {% include 'admin/partials/sidebar.html.twig' %}
+
+    <main class="flex-1 p-6">
+        {% include 'partials/flash.html.twig' %}
+        {% block body %}{% endblock %}
+    </main>
+</div>
+
+</body>
+</html>

@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\Comment;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\ORM\Query;
 
 /**
  * @extends ServiceEntityRepository<Comment>
@@ -14,6 +15,16 @@ class CommentRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Comment::class);
+    }
+    public function findForPaginationFilter(): Query
+    {
+        return $this->createQueryBuilder('c')
+            ->join('c.user', 'u')
+            ->addSelect('u')
+            ->join('c.course', 'co')
+            ->addSelect('co')
+            ->orderBy('c.createdAt', 'DESC')
+            ->getQuery();
     }
 
 //    /**

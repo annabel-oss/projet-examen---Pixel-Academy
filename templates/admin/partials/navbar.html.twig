@@ -1,0 +1,11 @@
+<header class="navbar bg-base-100 border-b border-base-300 px-6">
+    <div class="flex-1">
+        <span class="font-bold text-lg">Pixel Academy · Administration</span>
+    </div>
+
+    <div class="flex items-center gap-3">
+        <a href="{{ path('app_home') }}" class="btn btn-ghost btn-sm">Voir le site</a>
+        <span class="text-sm opacity-70">{{ app.user.firstName }} {{ app.user.lastName }}</span>
+        <a href="{{ path('app_logout') }}" class="btn btn-error btn-sm">Déconnexion</a>
+    </div>
+</header>

@@ -9,6 +9,8 @@ use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
 use Doctrine\ORM\QueryBuilder;
+use Doctrine\ORM\Query;
+
 /**
  * @extends ServiceEntityRepository<User>
  */
@@ -32,17 +34,22 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $this->getEntityManager()->persist($user);
         $this->getEntityManager()->flush();
     }
-    
 
-public function createAdminsQueryBuilder(): QueryBuilder
-{
-    return $this->createQueryBuilder('u')
+
+    public function createAdminsQueryBuilder(): QueryBuilder
+    {
+        return $this->createQueryBuilder('u')
         ->where('u.roles LIKE :role')
         ->andWhere('u.isDisabled = false')
         ->setParameter('role', '%"ROLE_ADMIN"%')
         ->orderBy('u.lastName', 'ASC');
-}
+    }
 
+    public function findForPaginationFilter(): Query
+    {
+        return $this->createQueryBuilder('u')
+            ->getQuery();
+    }
 //    /**
 //     * @return User[] Returns an array of User objects
 //     */
