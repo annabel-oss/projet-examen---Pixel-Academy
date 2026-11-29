@@ -5,8 +5,11 @@ namespace App\Entity;
 use App\Repository\NewsRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: NewsRepository::class)]
+#[UniqueEntity(fields: ['name'], message: 'Une actualité avec ce titre existe déjà.')]
 class News
 {
     #[ORM\Id]
@@ -14,12 +17,18 @@ class News
     #[ORM\Column]
     private ?int $id = null;
 
+    #[Assert\NotBlank(message: 'Le titre est obligatoire.')]
+    #[Assert\Length(min: 5, max: 255,
+        minMessage: 'Le titre doit contenir au moins {{ limit }} caractères.',
+        maxMessage: 'Le titre ne peut pas dépasser {{ limit }} caractères.')]
     #[ORM\Column(length: 255)]
     private ?string $name = null;
 
-    #[ORM\Column(length: 255,unique: true)] //evite les doublons de slug dans la base de données
+    #[ORM\Column(length: 255,unique: true)] //évite les doublons de slug dans la base de données
     private ?string $slug = null;
 
+    #[Assert\NotBlank(message: 'Le contenu est obligatoire.')]
+    #[Assert\Length(min: 20, minMessage: 'Le contenu doit contenir au moins {{ limit }} caractères.')]
     #[ORM\Column(type: Types::TEXT)]
     private ?string $content = null;
 

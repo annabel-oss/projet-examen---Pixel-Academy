@@ -20,21 +20,34 @@ class Course
     #[ORM\Column]
     private ?int $id = null;
 
+    #[Assert\NotBlank(message: 'Le titre est obligatoire.')]
+    #[Assert\Length(min: 5, max: 255,
+        minMessage: 'Le titre doit contenir au moins {{ limit }} caractères.',
+        maxMessage: 'Le titre ne peut pas dépasser {{ limit }} caractères.')]
     #[ORM\Column(length: 255)]
     private ?string $title = null;
 
     #[ORM\Column(length: 150, unique: true)]
     private ?string $slug = null;
 
+
+    #[Assert\NotBlank(message: 'La description courte est obligatoire.')]
+    #[Assert\Length(max: 255, maxMessage: '255 caractères maximum.')]
     #[ORM\Column(length: 255)]
     private ?string $shortDescription = null;
 
+    #[Assert\NotBlank(message: 'La description est obligatoire.')]
+    #[Assert\Length(min: 10, minMessage: 'La description doit contenir au moins {{ limit }} caractères.')]
     #[ORM\Column(type: Types::TEXT)]
     private ?string $description = null;
 
+    #[Assert\NotBlank(message: 'Le prix est obligatoire.')]
+    #[Assert\PositiveOrZero(message: 'Le prix ne peut pas être négatif.')]
     #[ORM\Column(type: Types::DECIMAL, precision: 8, scale: 2)]
     private ?string $price = null;
 
+
+    #[Assert\NotBlank(message: 'La durée est obligatoire.')]
     #[ORM\Column(length: 50)]
     private ?string $duration = null;
 

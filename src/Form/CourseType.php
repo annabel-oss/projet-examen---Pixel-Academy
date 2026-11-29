@@ -13,9 +13,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\Length;
-use Symfony\Component\Validator\Constraints\NotBlank;
-use Symfony\Component\Validator\Constraints\PositiveOrZero;
+
 
 class CourseType extends AbstractType //ajoute un cours
 {
@@ -24,35 +22,29 @@ class CourseType extends AbstractType //ajoute un cours
         $builder
             ->add('title', TextType::class, [
                 'label' => 'Titre',
-                'constraints' => [new NotBlank(message: 'Le titre est obligatoire.')],
+
             ])
             ->add('shortDescription', TextType::class, [
                 'label' => 'Description courte',
-                'constraints' => [
-                    new NotBlank(message: 'La description courte est obligatoire.'),
-                    new Length(max: 255, maxMessage: '255 caractères maximum.'),
-                ],
+
             ])
             ->add('description', TextareaType::class, [
                 'label' => 'Description complète',
                 'attr' => ['rows' => 8],
-                'constraints' => [new NotBlank(message: 'La description est obligatoire.')],
+
             ])
             ->add('price', NumberType::class, [
                 'label' => 'Prix (€)',
                 'scale' => 2,
                 'html5' => true,
                 'attr' => ['step' => '0.01', 'min' => 0],
-                'constraints' => [
-                    new NotBlank(message: 'Le prix est obligatoire.'),
-                    new PositiveOrZero(message: 'Le prix ne peut pas être négatif.'),
-                ],
+
             ])
             ->add('duration', TextType::class, [
                 'label' => 'Durée',
-                'attr' => ['placeholder' => 'Ex : 12 heures'],
-                'constraints' => [new NotBlank(message: 'La durée est obligatoire.')],
+                'attr' => ['placeholder' => 'Ex : 12 heures']
             ])
+
             ->add('category', EntityType::class, [
                 'label' => 'Catégorie',
                 'class' => Category::class,
