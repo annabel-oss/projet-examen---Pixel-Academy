@@ -34,6 +34,20 @@ class Comment
     #[ORM\JoinColumn(nullable: false)]
     private ?User $user = null;
 
+    //message d'avertissement de l'administrateur sur commentaires
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $moderationMessage = null;
+
+    public function getModerationMessage(): ?string
+    {
+        return $this->moderationMessage;
+    }
+
+    public function setModerationMessage(?string $moderationMessage): static
+    {
+        $this->moderationMessage = $moderationMessage;
+        return $this;
+    }
     public function __construct() //mettre la date de création du commentaire automatiquement à la date du jour
     {
     $this->createdAt = new \DateTimeImmutable();

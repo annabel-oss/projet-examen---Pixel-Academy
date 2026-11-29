@@ -50,30 +50,44 @@ final class CoursesController extends AbstractController
         $activeTab = $request->query->get('tab') === 'comments' ? 'comments' : 'profile';
         $alreadyCommented = false;
         $commentForm = null;
+        $moderationMessage = null;
 
         // 1. Seulement pour un utilisateur connecté
         if ($user) {
-            // 2. A-t-il déjà donné son avis sur CE cours ?
-            $alreadyCommented = null !== $commentRepository->findOneBy([
+            // 2. Son avis sur CE cours (qu'il soit actif ou désactivé)
+            $existing = $commentRepository->findOneBy([
                 'user' => $user,
                 'course' => $course,
             ]);
 
+            // "Déjà donné son avis" seulement si l'avis est ACTIF
+            $alreadyCommented = $existing !== null && $existing->isActive();
+
             // 3. Sinon, on prépare le formulaire
             if (!$alreadyCommented) {
-                $comment = new Comment();
+                // Avis désactivé : on le réutilise pour qu'il le reformule. Sinon, un nouveau.
+                $comment = $existing ?? new Comment();
+                $moderationMessage = $existing?->getModerationMessage();
+
                 $commentForm = $this->createForm(CommentType::class, $comment);
                 $commentForm->handleRequest($request);
 
                 if ($commentForm->isSubmitted() && $commentForm->isValid()) {
-                    // 4. Le contrôleur remplit ce que le visiteur ne saisit pas
-                    $comment->setUser($user);
-                    $comment->setCourse($course);
+                    if ($existing === null) {
+                        // Premier avis
+                        $comment->setUser($user);
+                        $comment->setCourse($course);
+                        $entityManager->persist($comment);
+                        $message = 'Merci ! Ton avis a bien été publié.';
+                    } else {
+                        // Avis reformulé : on le republie et on efface le message
+                        $comment->setIsActive(true);
+                        $comment->setModerationMessage(null);
+                        $message = 'Ton avis a été reformulé et republié.';
+                    }
 
-                    $entityManager->persist($comment);
                     $entityManager->flush();
-
-                    $this->addFlash('success', 'Merci ! Ton avis a bien été publié.');
+                    $this->addFlash('success', $message);
 
                     return $this->redirectToRoute('app_course', [
                         'slug' => $course->getSlug(),
@@ -81,8 +95,8 @@ final class CoursesController extends AbstractController
                     ]);
                 }
 
-                // Formulaire envoyé avec des erreurs : on rouvre l'onglet du formulaire
-                if ($commentForm->isSubmitted()) {
+                // Formulaire en erreur, ou avis désactivé à reformuler : on ouvre l'onglet du formulaire
+                if ($commentForm->isSubmitted() || $moderationMessage) {
                     $activeTab = 'form';
                 }
             }
@@ -93,6 +107,7 @@ final class CoursesController extends AbstractController
             'commentForm' => $commentForm,
             'alreadyCommented' => $alreadyCommented,
             'activeTab' => $activeTab,
+            'moderationMessage' => $moderationMessage,
         ]);
     }
     #[Route('/courses/category/{slug}', name: 'app_courses_category')]

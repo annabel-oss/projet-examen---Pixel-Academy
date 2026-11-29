@@ -7,7 +7,7 @@
 {% block body %}
 <div class="max-w-3xl mx-auto px-4 py-10">
     <h1 class="text-3xl font-bold mb-6">Mon profil</h1>
-    
+
     {# Carte d'identité #}
     <div class="card bg-base-200 border-2 border-base-300">
         <div class="card-body flex-row items-center gap-6">
@@ -34,11 +34,40 @@
         <a href="{{ path('app_profil_password') }}" class="btn btn-outline btn-primary">Changer mon mot de passe</a>
     </div>
 
-    {# Emplacement pour plus tard #}
+    {# Mes commentaires #}
     <div class="card bg-base-200 border-2 border-base-300 mt-8">
         <div class="card-body">
-            <h2 class="card-title">Mes cours</h2>
-            <p class="opacity-70">Tu n'es inscrit à aucun cours pour l'instant.</p>
+            <h2 class="card-title">Mes commentaires</h2>
+
+            {% for comment in comments %}
+                <div class="border-b border-base-300 pb-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <a href="{{ path('app_course', {slug: comment.course.slug}) }}" class="font-semibold link">
+                            {{ comment.course.title }}
+                        </a>
+                        {% if comment.isActive %}
+                            <span class="badge badge-success">Publié</span>
+                        {% else %}
+                            <span class="badge badge-error">Désactivé</span>
+                        {% endif %}
+                    </div>
+
+                    <p class="text-sm opacity-60">{{ comment.rating }}/5 · {{ comment.createdAt|date('d/m/Y') }}</p>
+                    <p class="mt-2">{{ comment.content }}</p>
+
+                    {% if not comment.isActive and comment.moderationMessage %}
+                        <div class="alert alert-warning mt-3">
+                            <div>
+                                <p class="font-bold">Message de l'administrateur :</p>
+                                <p>{{ comment.moderationMessage }}</p>
+                                <a href="{{ path('app_course', {slug: comment.course.slug}) }}" class="btn btn-sm btn-warning mt-2">Reformuler mon avis</a>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            {% else %}
+                <p class="opacity-70">Tu n'as posté aucun commentaire.</p>
+            {% endfor %}
         </div>
     </div>
 </div>

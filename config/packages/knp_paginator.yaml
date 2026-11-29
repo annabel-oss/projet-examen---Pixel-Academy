@@ -1,0 +1,14 @@
+knp_paginator:
+    page_range: 5                       # nombre de numéros affichés autour de la page courante
+    default_options:
+        page_name: page                 # ?page=2
+        sort_field_name: sort           # ?sort=u.lastName
+        sort_direction_name: direction  # ?direction=asc
+        distinct: true
+        filter_field_name: filterField
+        filter_value_name: filterValue
+    template:
+        pagination: '@KnpPaginator/Pagination/sliding.html.twig'  # notre version DaisyUI
+        rel_links: '@KnpPaginator/Pagination/rel_links.html.twig'
+        sortable: '@KnpPaginator/Pagination/sortable_link.html.twig'
+        filtration: '@KnpPaginator/Pagination/filtration.html.twig'

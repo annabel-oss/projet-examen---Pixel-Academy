@@ -3,7 +3,7 @@
 <aside class="w-60 min-h-screen bg-base-100 border-r border-base-300 p-4">
     <ul class="menu w-full gap-1">
         <li>
-            <a href="#" class="{{ route starts with 'app_admin_course' ? 'menu-active' : '' }}">
+            <a href="{{ path('app_admin_course') }}" class="{{ route starts with 'app_admin_course' ? 'menu-active' : '' }}">
                 {{ ux_icon('lucide:book-open', {class: 'size-5'}) }} Les cours
             </a>
         </li>

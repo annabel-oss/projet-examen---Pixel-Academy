@@ -1,0 +1,84 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Admin - Utilisateurs{% endblock %}
+
+{% block body %}
+    <div class="flex justify-end mb-4">
+        <a href="{{ path('app_admin_user_new') }}" class="btn btn-primary">Nouvel utilisateur</a>
+    </div>
+<div class="overflow-x-auto bg-base-100 rounded-box">
+    <table class="table table-zebra">
+        <thead>
+        <tr>
+            <th>{{ knp_pagination_sortable(users, 'Nom ↑↓', 'u.lastName') }}</th>
+            <th>{{ knp_pagination_sortable(users, 'Email ↑↓', 'u.email') }}</th>
+            <th>{{ knp_pagination_sortable(users, 'Création ↑↓', 'u.createdAt') }}</th>
+            <th>{{ knp_pagination_sortable(users, 'Mise à jour ↑↓', 'u.updatedAt') }}</th>
+            <th>{{ knp_pagination_sortable(users, 'Statut ↑↓', 'u.isDisabled') }}</th>
+            <th>Rôle</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for user in users %}
+            <tr>
+                <td>
+                    <div class="flex items-center gap-3">
+                        <div class="avatar avatar-placeholder">
+                            <div class="bg-primary text-primary-content w-10 rounded-full">
+                                <span>{{ user.firstName|first|upper }}</span>
+                            </div>
+                        </div>
+                        <span>{{ user.firstName }} {{ user.lastName }}</span>
+                    </div>
+                </td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.createdAt|date('d/m/Y') }}</td>
+                <td>{{ user.updatedAt ? user.updatedAt|date('d/m/Y') : '—' }}</td>
+                <td>
+                    {% if user.isDisabled %}
+                        <span class="badge badge-error">Désactivé</span>
+                    {% else %}
+                        <span class="badge badge-success">Actif</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if 'ROLE_ADMIN' in user.roles %}
+                        <span class="badge badge-secondary">Admin</span>
+                    {% else %}
+                        <span class="badge badge-ghost">Utilisateur</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <div class="flex gap-2">
+                        {% if 'ROLE_SUPER_ADMIN' in user.roles or user.id == app.user.id %}
+                            <span class="btn btn-sm btn-disabled">Compte protégé</span>
+                        {% else %}
+                            {% if 'ROLE_ADMIN' not in user.roles %}
+                                <form method="post" action="{{ path('app_admin_user_promote', {id: user.id}) }}">
+                                    <button type="submit" class="btn btn-info btn-sm btn-outline">Promouvoir</button>
+                                </form>
+                            {% else %}
+                                <form method="post" action="{{ path('app_admin_user_demote', {id: user.id}) }}">
+                                    <button type="submit" class="btn btn-warning btn-sm btn-outline">Rétrograder</button>
+                                </form>
+                            {% endif %}
+
+                            <form method="post" action="{{ path('app_admin_user_toggle', {id: user.id}) }}">
+                                <button type="submit" class="btn btn-secondary btn-sm btn-outline">
+                                    {{ user.isDisabled ? 'Afficher' : 'Masquer' }}
+                                </button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="flex justify-center mt-6">
+    {{ knp_pagination_render(users) }}
+</div>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Admin - Les commentaires{% endblock %}
+
+{% block body %}
+    <div class="overflow-x-auto bg-base-100 rounded-box">
+        <table class="table table-zebra">
+            <thead>
+            <tr>
+                <th>{{ knp_pagination_sortable(comments, 'Auteur ↑↓', 'u.lastName') }}</th>
+                <th>{{ knp_pagination_sortable(comments, 'Cours ↑↓', 'co.title') }}</th>
+                <th>{{ knp_pagination_sortable(comments, 'Note ↑↓', 'c.rating') }}</th>
+                <th>Commentaire</th>
+                <th>{{ knp_pagination_sortable(comments, 'Date ↑↓', 'c.createdAt') }}</th>
+                <th>{{ knp_pagination_sortable(comments, 'Statut ↑↓', 'c.isActive') }}</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for comment in comments %}
+                <tr>
+                    <td>
+                        <div class="flex items-center gap-3">
+                            <div class="avatar avatar-placeholder">
+                                <div class="bg-primary text-primary-content w-10 rounded-full">
+                                    <span>{{ comment.user.firstName|first|upper }}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div>{{ comment.user.firstName }} {{ comment.user.lastName }}</div>
+                                <div class="text-sm opacity-60">{{ comment.user.email }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ comment.course.title }}</td>
+                    <td>{{ comment.rating }}/5</td>
+                    <td class="max-w-xs truncate" title="{{ comment.content }}">{{ comment.content }}</td>
+                    <td>{{ comment.createdAt|date('d/m/Y') }}</td>
+                    <td>
+                        {% if comment.isActive %}
+                            <span class="badge badge-success">Actif</span>
+                        {% else %}
+                            <span class="badge badge-error">Désactivé</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if comment.isActive %}
+                            <button type="button" class="btn btn-secondary btn-sm btn-outline"
+                                    onclick="document.getElementById('disable-{{ comment.id }}').showModal()">
+                                Désactiver
+                            </button>
+
+                            <dialog id="disable-{{ comment.id }}" class="modal">
+                                <div class="modal-box">
+                                    <h3 class="font-bold text-lg">Prévenir l'utilisateur</h3>
+                                    <form method="post" action="{{ path('app_admin_comment_disable', {id: comment.id}) }}">
+                                        <textarea name="message" rows="4" required
+                                                  class="textarea w-full mt-4"
+                                                  placeholder="Ex : Merci de reformuler ton avis sans propos injurieux."></textarea>
+                                        <div class="modal-action">
+                                            <button type="submit" class="btn btn-error">Désactiver et prévenir</button>
+                                            <button type="button" class="btn"
+                                                    onclick="this.closest('dialog').close()">Annuler</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </dialog>
+                        {% else %}
+                            <form method="post" action="{{ path('app_admin_comment_enable', {id: comment.id}) }}">
+                                <button type="submit" class="btn btn-secondary btn-sm btn-outline">Réactiver</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="7" class="text-center opacity-70">Aucun commentaire.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="flex justify-center mt-6">
+        {{ knp_pagination_render(comments) }}
+    </div>
+{% endblock %}

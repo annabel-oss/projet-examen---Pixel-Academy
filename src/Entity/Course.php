@@ -7,10 +7,14 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: CourseRepository::class)]
+#[UniqueEntity(fields: ['title'], message: 'Une formation avec ce titre existe déjà.')]
 class Course
 {
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -49,10 +53,12 @@ class Course
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $updatedAt = null;
 
+    #[Assert\NotNull(message: 'Choisis une catégorie.')]
     #[ORM\ManyToOne(inversedBy: 'courses')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Category $category = null;
 
+    #[Assert\NotNull(message: 'Choisis un niveau.')]
     #[ORM\ManyToOne(inversedBy: 'courses')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Level $level = null;
@@ -60,7 +66,8 @@ class Course
     /**
      * @var Collection<int, Comment>
      */
-    #[ORM\OneToMany(targetEntity: Comment::class, mappedBy: 'course')]
+    #[ORM\OneToMany(targetEntity: Comment::class, mappedBy: 'course', cascade: ['remove'])]
+    //supprime les comm avec le cours
     private Collection $comments;
 
     public function __construct()

@@ -67,7 +67,7 @@
                             {% endif %}
                         </div>
                     </div>
-                    
+
                 </div>
             </div>
 
@@ -84,7 +84,7 @@
                 {% endif %}
             </div>
 
-            
+
             {# ===== Onglet 3 : Commentaires ===== #}
             <input type="radio" name="course_tabs" class="tab" aria-label="Commentaires" {{ activeTab == 'comments' ? 'checked' : '' }}>
             <div class="tab-content bg-base-300 border-secondary rounded-box p-6">
@@ -106,6 +106,16 @@
                                     {% include 'partials/stars.html.twig' with {value: comment.rating} %}
 
                                     <p>{{ comment.content }}</p>
+                                    {# Message de modération #}
+                                    {% if not comment.isActive and comment.moderationMessage %}
+                                        <div class="alert alert-warning mt-2">
+                                            <div>
+                                                <strong>Attention : commentaire désactivé</strong>
+                                                <p>{{ comment.moderationMessage }}</p>
+                                                <p>Merci de reformuler votre commentaire.</p>
+                                            </div>
+                                        </div>
+                                    {% endif %}
                                 </div>
                             </div>
                         {% endfor %}
@@ -116,7 +126,7 @@
 
             </div>
 
-            
+
             {# ===== Onglet 4 : Poster un commentaire ===== #}
             <input
                 type="radio"
@@ -135,6 +145,18 @@
                     <div class="alert alert-info">Tu as déjà donné ton avis sur ce cours. Merci !</div>
 
                 {% else %}
+                    {# avertissement de l'admin #}
+                    {% if moderationMessage %}
+                        <div class="alert alert-warning mb-4">
+                            <div>
+                                <p class="font-bold">Ton avis a été désactivé par un administrateur.</p>
+                                <p>{{ moderationMessage }}</p>
+                                <p class="text-sm">Reformule-le ci-dessous pour le republier.</p>
+                            </div>
+                        </div>
+                    {% endif %}
+
+
                     {{ form_start(commentForm) }}
 
                         <div class="mb-4">
@@ -149,7 +171,7 @@
 
                         {{ form_row(commentForm.content) }}
 
-                        <button type="submit" class="btn btn-primary mt-2">Publier mon avis</button>
+                    <button type="submit" class="btn btn-primary mt-2">{{ moderationMessage ? 'Republier mon avis' : 'Publier mon avis' }}</button>
 
                     {{ form_end(commentForm) }}
                 {% endif %}

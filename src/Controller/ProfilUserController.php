@@ -10,13 +10,22 @@ use Doctrine\ORM\EntityManagerInterface;
 use App\Form\UserProfileType;
 use App\Form\ChangePasswordType;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use App\Repository\CommentRepository;
 
 final class ProfilUserController extends AbstractController
 {
     #[Route('/profil/user', name: 'app_profil_user')]
-    public function index(): Response
+    public function index(CommentRepository $commentRepository): Response
     {
-        return $this->render('profil_user/index.html.twig', []);
+        // Tous les commentaires de l'utilisateur connecté, du plus récent au plus ancien
+        $comments = $commentRepository->findBy(
+            ['user' => $this->getUser()],
+            ['createdAt' => 'DESC']
+        );
+
+        return $this->render('profil_user/index.html.twig', [
+            'comments' => $comments,
+        ]);
     }
 
     #[Route('/profil/edit', name: 'app_profil_edit')]
