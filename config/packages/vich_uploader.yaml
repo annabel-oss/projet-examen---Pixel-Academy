@@ -1,0 +1,22 @@
+vich_uploader:
+    db_driver: orm
+
+    mappings:
+        courses:
+            uri_prefix: /uploads/courses
+            upload_destination: '%kernel.project_dir%/public/uploads/courses'
+            namer: Vich\UploaderBundle\Naming\SmartUniqueNamer
+
+        programs:
+            uri_prefix: /uploads/programs
+            upload_destination: '%kernel.project_dir%/public/uploads/programs'
+            namer: Vich\UploaderBundle\Naming\SmartUniqueNamer
+
+        news:
+            uri_prefix: /uploads/news
+            upload_destination: '%kernel.project_dir%/public/uploads/news'
+            namer: Vich\UploaderBundle\Naming\SmartUniqueNamer
+        users:
+            uri_prefix: /uploads/users
+            upload_destination: '%kernel.project_dir%/public/uploads/users'
+            namer: Vich\UploaderBundle\Naming\SmartUniqueNamer

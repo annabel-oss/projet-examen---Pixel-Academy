@@ -21,11 +21,19 @@
                 <tr>
                     <td>
                         <div class="flex items-center gap-3">
-                            <div class="avatar avatar-placeholder">
-                                <div class="bg-primary text-primary-content w-10 rounded-full">
-                                    <span>{{ comment.user.firstName|first|upper }}</span>
-                                </div>
-                            </div>
+                {% if comment.user.image %}
+                    <div class="avatar">
+                        <div class="w-10 rounded-full">
+                            <img src="{{ vich_uploader_asset(user, 'imageFile') }}" alt="{{ user.firstName }}">
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="avatar avatar-placeholder">
+                        <div class="bg-primary text-primary-content w-10 rounded-full">
+                            <span>{{ comment.user.firstName|first|upper }}</span>
+                        </div>
+                    </div>
+                {% endif %}
                             <div>
                                 <div>{{ comment.user.firstName }} {{ comment.user.lastName }}</div>
                                 <div class="text-sm opacity-60">{{ comment.user.email }}</div>

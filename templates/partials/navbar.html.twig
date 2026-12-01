@@ -36,9 +36,24 @@
 
         {# Droite : menu du compte #}
 <div class="navbar-end">
+    {% if app.user %}
+        <a href="{{ path('app_cart') }}" class="btn btn-ghost btn-circle mr-2 indicator" aria-label="Mon panier">
+            {{ ux_icon('lucide:shopping-cart', {class: 'size-6'}) }}
+            {% if cart.count > 0 %}
+                <span class="badge badge-secondary badge-sm indicator-item">{{ cart.count }}</span>
+            {% endif %}
+        </a>
+    {% endif %}
     <div class="dropdown dropdown-end">
         <div tabindex="0" role="button" class="btn btn-accent">
             {% if app.user %}
+                {% if app.user.image %}
+                    <div class="avatar">
+                        <div class="w-6 rounded-full">
+                            <img src="{{ vich_uploader_asset(app.user, 'imageFile') }}" alt="{{ app.user.firstName }}">
+                        </div>
+                    </div>
+                {% endif %}
                 {{ app.user.firstName }} ▾
             {% else %}
                 Mon compte ▾

@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon panier - Pixel Academy{% endblock %}
+
+{% block body %}
+    <section class="max-w-4xl mx-auto px-4 py-10">
+        <h1 class="text-3xl font-bold mb-6">Mon panier</h1>
+
+        {% if courses is empty %}
+            <div class="bg-base-200 rounded-box p-8 text-center">
+                <p class="mb-4">Ton panier est vide.</p>
+                <a href="{{ path('app_courses') }}" class="btn btn-primary">Voir les formations</a>
+            </div>
+        {% else %}
+            <div class="overflow-x-auto bg-base-100 rounded-box">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Formation</th>
+                        <th>Durée</th>
+                        <th>Prix</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for course in courses %}
+                        <tr>
+                            <td>
+                                <div class="flex items-center gap-3">
+                                    {% if course.image %}
+                                        <img src="{{ vich_uploader_asset(course, 'imageFile') }}"
+                                             alt="{{ course.title }}"
+                                             class="w-20 h-14 object-cover rounded-lg">
+                                    {% endif %}
+                                    <a href="{{ path('app_course', {slug: course.slug}) }}"
+                                       class="font-semibold hover:underline">{{ course.title }}</a>
+                                </div>
+                            </td>
+                            <td>{{ course.duration }}</td>
+                            <td>{{ course.price }} €</td>
+                            <td>
+                                <form method="post" action="{{ path('app_cart_remove', {id: course.id}) }}">
+                                    <button type="submit" class="btn btn-error btn-sm btn-outline">Retirer</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                    <tfoot>
+                    <tr>
+                        <th colspan="2" class="text-right">Total</th>
+                        <th colspan="2" class="text-lg">{{ total|number_format(2, ',', ' ') }} €</th>
+                    </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="flex justify-between mt-6">
+                <a href="{{ path('app_courses') }}" class="btn btn-ghost">&larr; Continuer mes achats</a>
+
+                {# Le bouton Valider #}
+                <div class="flex justify-between mt-6">
+                    <a href="{{ path('app_courses') }}" class="btn btn-ghost">&larr; Continuer mes achats</a>
+
+                    <form method="post" action="{{ path('app_cart_validate') }}"
+                          onsubmit="return confirm('Confirmer ton inscription à ces formations ?')">
+                        <button type="submit" class="btn btn-primary">Valider mon inscription</button>
+                    </form>
+                </div>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}

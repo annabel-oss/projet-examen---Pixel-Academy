@@ -11,7 +11,8 @@
     --font-pixel: "Press Start 2P", monospace;
 }
 
-/* Notre thème gaming */
+/* thème gaming */
+
 @plugin "daisyui/theme" {
     name: "pixel";
     default: true;
@@ -28,7 +29,7 @@
     --color-secondary-content: #ffffff;
     --color-accent: #ff4fa3;
     --color-accent-content: #15123b;
-    --color-neutral: #1f1a55;
+    --color-neutral: #3b3399;
     --color-neutral-content: #ffffff;
 
     --color-info: #35e8db;
@@ -43,6 +44,12 @@
     --radius-box: 1.25rem;
     --radius-field: 1rem;
     --radius-selector: 9999px;
+
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 1;
+    --noise: 0;
 }
 /*
 faire disparaître les flash messages après quelques secondes*/

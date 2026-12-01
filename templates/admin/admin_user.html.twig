@@ -24,11 +24,19 @@
             <tr>
                 <td>
                     <div class="flex items-center gap-3">
+            {% if user.image %}
+            <div class="avatar">
+                <div class="w-10 rounded-full">
+                    <img src="{{ vich_uploader_asset(user, 'imageFile') }}" alt="{{ user.firstName }}">
+                </div>
+            </div>
+        {% else %}
                         <div class="avatar avatar-placeholder">
                             <div class="bg-primary text-primary-content w-10 rounded-full">
                                 <span>{{ user.firstName|first|upper }}</span>
                             </div>
                         </div>
+            {% endif %}
                         <span>{{ user.firstName }} {{ user.lastName }}</span>
                     </div>
                 </td>

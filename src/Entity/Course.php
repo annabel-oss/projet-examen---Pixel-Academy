@@ -2,6 +2,8 @@
 
 namespace App\Entity;
 
+use Symfony\Component\HttpFoundation\File\File;
+use Vich\UploaderBundle\Mapping\Attribute as Vich;
 use App\Repository\CourseRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -10,8 +12,10 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 
+
 #[ORM\Entity(repositoryClass: CourseRepository::class)]
 #[UniqueEntity(fields: ['title'], message: 'Une formation avec ce titre existe déjà.')]
+#[Vich\Uploadable]
 class Course
 {
 
@@ -65,6 +69,24 @@ class Course
 
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $updatedAt = null;
+
+    #[Assert\Image(
+        maxSize: '2M',
+        mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+        mimeTypesMessage: 'Envoie une image JPG, PNG ou WEBP.',
+        maxSizeMessage:'L\'image ne peut pas dépasser 2 Mo.'
+    )]
+    #[Vich\UploadableField(mapping: 'courses', fileNameProperty: 'image')]
+    private ?File $imageFile = null;
+
+    #[Assert\File(
+        maxSize: '5M',
+        mimeTypes: ['application/pdf'],
+        mimeTypesMessage: 'Envoie un fichier PDF.',
+        maxSizeMessage: 'Le PDF ne peut pas dépasser 5 Mo.'
+    )]
+    #[Vich\UploadableField(mapping: 'programs', fileNameProperty: 'program')]
+    private ?File $programFile = null;
 
     #[Assert\NotNull(message: 'Choisis une catégorie.')]
     #[ORM\ManyToOne(inversedBy: 'courses')]
@@ -297,5 +319,34 @@ class Course
         }
 
         return round($total / $comments->count(), 1);
+    }
+    // Vich ok  que si doctrine voit changement
+    public function setImageFile(?File $imageFile = null): void
+    {
+        $this->imageFile = $imageFile;
+
+
+        if (null !== $imageFile) {
+            $this->updatedAt = new \DateTimeImmutable();
+        }
+    }
+
+    public function getImageFile(): ?File
+    {
+        return $this->imageFile;
+    }
+
+    public function setProgramFile(?File $programFile = null): void
+    {
+        $this->programFile = $programFile;
+
+        if (null !== $programFile) {
+            $this->updatedAt = new \DateTimeImmutable();
+        }
+    }
+
+    public function getProgramFile(): ?File
+    {
+        return $this->programFile;
     }
 }

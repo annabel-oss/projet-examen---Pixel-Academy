@@ -8,7 +8,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-
+use Vich\UploaderBundle\Form\Type\VichImageType;
 class NewsType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
@@ -20,6 +20,15 @@ class NewsType extends AbstractType
             ->add('content', TextareaType::class, [
                 'label' => 'Contenu',
                 'attr' => ['rows' => 8],
+            ])
+            ->add('imageFile', VichImageType::class, [
+                'label' => 'Image de l\'actualité',
+                'required' => false,
+                'allow_delete' => true,
+                'delete_label' => 'Supprimer l\'image',
+                'image_uri' => true,
+                'download_uri' => false,
+                'asset_helper' => true,
             ])
         ;
     }

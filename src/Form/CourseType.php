@@ -13,6 +13,8 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Vich\UploaderBundle\Form\Type\VichFileType;
+use Vich\UploaderBundle\Form\Type\VichImageType;
 
 
 class CourseType extends AbstractType //ajoute un cours
@@ -56,6 +58,23 @@ class CourseType extends AbstractType //ajoute un cours
                 'class' => Level::class,
                 'choice_label' => 'name',
                 'placeholder' => 'Choisis un niveau',
+            ])
+            ->add('imageFile', VichImageType::class, [
+                'label' => 'Image de la formation',
+                'required' => false,
+                'allow_delete' => true,
+                'delete_label' => 'Supprimer l\'image',
+                'image_uri' => true,
+                'download_uri' => false,
+                'asset_helper' => true,
+            ])
+            ->add('programFile', VichFileType::class, [
+                'label' => 'Programme (PDF)',
+                'required' => false,
+                'allow_delete' => true,
+                'delete_label' => 'Supprimer le PDF',
+                'download_uri' => true,
+                'asset_helper' => true,
             ])
             ->add('isPublished', CheckboxType::class, [
                 'label' => 'Afficher sur le site',

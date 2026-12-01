@@ -11,6 +11,7 @@
         <table class="table table-zebra">
             <thead>
             <tr>
+                <th>Image</th>
                 <th>Titre</th>
                 <th>Extrait</th>
                 <th>Création</th>
@@ -20,6 +21,17 @@
             <tbody>
             {% for item in pagination %}
                 <tr>
+                    <td>
+                        {% if item.image %}
+                            <img src="{{ vich_uploader_asset(item, 'imageFile') }}"
+                                 alt="{{ item.name }}"
+                                 class="w-20 h-14 object-cover rounded-lg">
+                        {% else %}
+                            <div class="w-20 h-14 rounded-lg bg-base-300 flex items-center justify-center text-xs opacity-60">
+                                Aucune
+                            </div>
+                        {% endif %}
+                    </td>
                     <td class="font-semibold">{{ item.name }}</td>
                     <td class="max-w-xs truncate">{{ item.content }}</td>
                     <td>{{ item.createdAt|date('d/m/Y') }}</td>
@@ -36,7 +48,7 @@
                     </td>
                 </tr>
             {% else %}
-                <tr><td colspan="4" class="text-center opacity-70">Aucune actualité.</td></tr>
+                <tr><td colspan="5" class="text-center opacity-70">Aucune actualité.</td></tr>
             {% endfor %}
             </tbody>
         </table>

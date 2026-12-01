@@ -11,6 +11,7 @@
         <table class="table table-zebra">
             <thead>
             <tr>
+                <th>Image</th>
                 <th>Titre</th>
                 <th>Catégorie</th>
                 <th>Niveau</th>
@@ -23,6 +24,17 @@
             <tbody>
             {% for course in courses %}
                 <tr>
+                    <td>
+                    {% if course.image %}
+                        <img src="{{ vich_uploader_asset(course, 'imageFile') }}"
+                             alt="{{ course.title }}"
+                             class="w-20 h-14 object-cover rounded-lg">
+                    {% else %}
+                        <div class="w-20 h-14 rounded-lg bg-base-300 flex items-center justify-center text-xs opacity-60">
+                            Aucune
+                        </div>
+                    {% endif %}
+                    </td>
                     <td class="font-semibold">{{ course.title }}</td>
                     <td>{{ course.category.name }}</td>
                     <td>{{ course.level.name }}</td>
@@ -54,7 +66,7 @@
                     </td>
                 </tr>
             {% else %}
-                <tr><td colspan="7" class="text-center opacity-70">Aucune formation.</td></tr>
+                <tr><td colspan="8" class="text-center opacity-70">Aucune formation.</td></tr>
             {% endfor %}
             </tbody>
         </table>

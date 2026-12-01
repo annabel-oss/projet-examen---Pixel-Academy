@@ -42,8 +42,7 @@
 
             {% for course in courses %}
                 {# Lien global : toute la carte est cliquable #}
-                <a
-                    href="{{ path('app_course', {slug: course.slug}) }}"
+                <a href="{{ path('app_course', {slug: course.slug}) }}"
                     class="card bg-base-300 border-2 border-secondary/40 shadow-md overflow-hidden
                            transition-all duration-200 hover:-translate-y-1 hover:border-secondary hover:shadow-xl group"
                 >
@@ -51,7 +50,7 @@
                     <figure class="relative h-40">
                         {% if course.image %}
                             <img
-                                src="{{ asset('images/courses/' ~ course.image) }}"
+                                src="{{ vich_uploader_asset(course,'imageFile') }}"
                                 alt="{{ course.title }}"
                                 class="w-full h-full object-cover"
                             >

@@ -24,7 +24,7 @@
                     <div class="md:w-5/12">
                         {% if course.image %}
                             <img
-                                src="{{ asset('images/courses/' ~ course.image) }}"
+                                src="{{ vich_uploader_asset(course,'imageFile') }}"
                                 alt="{{ course.title }}"
                                 class="w-full h-64 object-cover rounded-box"
                             >
@@ -53,6 +53,18 @@
                                 </span>
                             </li>
                         </ul>
+                        {% if app.user %}
+                            {% if cart.has(course.id) %}
+                                <a href="{{ path('app_cart') }}" class="btn btn-success btn-outline mt-4">Déjà dans mon panier</a>
+                            {% else %}
+                                <form method="post" action="{{ path('app_cart_add', {id: course.id}) }}">
+                                    <button type="submit" class="btn btn-primary mt-4">Ajouter au panier</button>
+                                </form>
+                            {% endif %}
+                        {% else %}
+                            <a href="{{ path('app_login') }}" class="btn btn-primary mt-4">Connecte-toi pour t'inscrire</a>
+                        {% endif %}
+
                         {# Note moyenne des élèves #}
                         <div class="mt-6">
                             <h2 class="text-xl font-bold mb-2">Note des élèves</h2>
@@ -78,7 +90,7 @@
                 <p class="leading-relaxed whitespace-pre-line mb-6">{{ course.description }}</p>
 
                 {% if course.program %}
-                    <a href="#" class="btn btn-primary">Télécharger le programme</a>
+                    <a href="{{ vich_uploader_asset(course,"programFile") }}" class="btn btn-primary">Télécharger le programme</a>
                 {% else %}
                     <span class="badge badge-ghost">Programme PDF bientôt disponible</span>
                 {% endif %}

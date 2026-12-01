@@ -31,7 +31,7 @@ class ChangePasswordType extends AbstractType
                 'second_options' => ['label' => 'Confirmer le nouveau mot de passe'],
                 'constraints' => [
                     new NotBlank(message: 'Entre un mot de passe.'),
-                    new Length(min: 8, minMessage: 'Au moins {{ limit }} caractères.', max: 4096),
+                    new Length(min: 8,max: 4096, minMessage: 'Au moins {{ limit }} caractères.', ),
                     new Regex(pattern: '/[A-Z]/', message: 'Ajoute au moins une majuscule.'),
                     new Regex(pattern: '/[0-9]/', message: 'Ajoute au moins un chiffre.'),
                     new Regex(pattern: '/[^a-zA-Z0-9]/', message: 'Ajoute au moins un caractère spécial.'),
