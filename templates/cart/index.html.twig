@@ -58,15 +58,10 @@
             <div class="flex justify-between mt-6">
                 <a href="{{ path('app_courses') }}" class="btn btn-ghost">&larr; Continuer mes achats</a>
 
-                {# Le bouton Valider #}
-                <div class="flex justify-between mt-6">
-                    <a href="{{ path('app_courses') }}" class="btn btn-ghost">&larr; Continuer mes achats</a>
-
-                    <form method="post" action="{{ path('app_cart_validate') }}"
-                          onsubmit="return confirm('Confirmer ton inscription à ces formations ?')">
-                        <button type="submit" class="btn btn-primary">Valider mon inscription</button>
-                    </form>
-                </div>
+                <form method="post" action="{{ path('app_cart_validate') }}"
+                      onsubmit="return confirm('Confirmer ton inscription à ces formations ?')">
+                    <button type="submit" class="btn btn-primary">Valider mon inscription</button>
+                </form>
             </div>
         {% endif %}
     </section>

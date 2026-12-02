@@ -53,6 +53,7 @@
                                class="btn btn-info btn-sm btn-outline">Modifier</a>
 
                             <form method="post" action="{{ path('app_admin_course_toggle', {id: course.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('toggle' ~ course.id) }}">
                                 <button type="submit" class="btn btn-secondary btn-sm btn-outline">
                                     {{ course.isPublished ? 'Masquer' : 'Afficher' }}
                                 </button>
@@ -60,6 +61,7 @@
 
                             <form method="post" action="{{ path('app_admin_course_delete', {id: course.id}) }}"
                                   onsubmit="return confirm('Supprimer cette formation et ses commentaires ?')">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ course.id) }}">
                                 <button type="submit" class="btn btn-error btn-sm btn-outline">Supprimer</button>
                             </form>
                         </div>

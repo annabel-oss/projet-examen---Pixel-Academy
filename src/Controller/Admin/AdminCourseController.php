@@ -81,10 +81,13 @@ final class AdminCourseController extends AbstractController
     #[Route('/admin/course/{id}/toggle', name: 'app_admin_course_toggle', methods: ['POST'])]
     public function toggle(Course $course, EntityManagerInterface $em): Response
     {
-        $course->setIsPublished(!$course->isPublished());
-        $em->flush();
+        if ($this->isCsrfTokenValid('toggle' . $course->getId(), $request->getPayload()->getString('_token'))) {
+            $course->setIsPublished(!$course->isPublished());
+            $em->flush();
 
-        $this->addFlash('success', $course->isPublished() ? 'Formation affichée.' : 'Formation masquée.');
+            $this->addFlash('success', $course->isPublished() ? 'Formation affichée.' : 'Formation masquée.');
+        }
+
         return $this->redirectToRoute('app_admin_course');
     }
 
@@ -92,10 +95,14 @@ final class AdminCourseController extends AbstractController
     #[Route('/admin/course/{id}/delete', name: 'app_admin_course_delete', methods: ['POST'])]
     public function delete(Course $course, EntityManagerInterface $em): Response
     {
-        $em->remove($course);
-        $em->flush();
+        if ($this->isCsrfTokenValid('delete' . $course->getId(), $request->getPayload()->getString('_token'))) {
+            $em->remove($course);
+            $em->flush();
 
-        $this->addFlash('success', 'La formation a bien été supprimée.');
+            $this->addFlash('success', 'La formation a bien été supprimée.');
+        }
+
         return $this->redirectToRoute('app_admin_course');
     }
+
 }

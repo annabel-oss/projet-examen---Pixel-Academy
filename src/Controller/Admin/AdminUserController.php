@@ -26,6 +26,7 @@ final class AdminUserController extends AbstractController
             'users' => $pagination,
         ]);
     }
+
     #[Route('/admin/user/new', name: 'app_admin_user_new')]
     public function new(Request $request, EntityManagerInterface $em, UserPasswordHasherInterface $hasher): Response
     {
@@ -49,32 +50,41 @@ final class AdminUserController extends AbstractController
     }
 
     #[Route('/admin/user/{id}/toggle', name: 'app_admin_user_toggle', methods: ['POST'])]
-    public function toggle(User $user, EntityManagerInterface $em): Response
+    public function toggle(User $user, Request $request, EntityManagerInterface $em): Response
     {
-        $user->setIsDisabled(!$user->isDisabled());
-        $em->flush();
+        if ($this->isCsrfTokenValid('toggle' . $user->getId(), $request->getPayload()->getString('_token'))) {
+            $user->setIsDisabled(!$user->isDisabled());
+            $em->flush();
 
-        $this->addFlash('success', 'Statut modifié.');
+            $this->addFlash('success', 'Statut modifié.');
+        }
+
         return $this->redirectToRoute('app_admin_user');
     }
 
     #[Route('/admin/user/{id}/promote', name: 'app_admin_user_promote', methods: ['POST'])]
-    public function promote(User $user, EntityManagerInterface $em): Response
+    public function promote(User $user, Request $request, EntityManagerInterface $em): Response
     {
-        $user->setRoles(['ROLE_ADMIN']);
-        $em->flush();
+        if ($this->isCsrfTokenValid('promote' . $user->getId(), $request->getPayload()->getString('_token'))) {
+            $user->setRoles(['ROLE_ADMIN']);
+            $em->flush();
 
-        $this->addFlash('success', 'Utilisateur promu administrateur.');
+            $this->addFlash('success', 'Utilisateur promu administrateur.');
+        }
+
         return $this->redirectToRoute('app_admin_user');
     }
+
     #[Route('/admin/user/{id}/demote', name: 'app_admin_user_demote', methods: ['POST'])]
-    public function demote(User $user, EntityManagerInterface $em): Response
+    public function demote(User $user, Request $request, EntityManagerInterface $em): Response
     {
-        $user->setRoles(['ROLE_USER']);
-        $em->flush();
+        if ($this->isCsrfTokenValid('demote' . $user->getId(), $request->getPayload()->getString('_token'))) {
+            $user->setRoles(['ROLE_USER']);
+            $em->flush();
 
-        $this->addFlash('success', 'Utilisateur rétrogradé.');
+            $this->addFlash('success', 'Utilisateur rétrogradé.');
+        }
+
         return $this->redirectToRoute('app_admin_user');
     }
-
 }

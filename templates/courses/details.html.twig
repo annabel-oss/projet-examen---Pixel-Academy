@@ -118,16 +118,8 @@
                                     {% include 'partials/stars.html.twig' with {value: comment.rating} %}
 
                                     <p>{{ comment.content }}</p>
-                                    {# Message de modération #}
-                                    {% if not comment.isActive and comment.moderationMessage %}
-                                        <div class="alert alert-warning mt-2">
-                                            <div>
-                                                <strong>Attention : commentaire désactivé</strong>
-                                                <p>{{ comment.moderationMessage }}</p>
-                                                <p>Merci de reformuler votre commentaire.</p>
-                                            </div>
-                                        </div>
-                                    {% endif %}
+
+
                                 </div>
                             </div>
                         {% endfor %}

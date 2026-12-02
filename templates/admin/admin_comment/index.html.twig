@@ -24,7 +24,7 @@
                 {% if comment.user.image %}
                     <div class="avatar">
                         <div class="w-10 rounded-full">
-                            <img src="{{ vich_uploader_asset(user, 'imageFile') }}" alt="{{ user.firstName }}">
+                            <img src="{{ vich_uploader_asset(comment.user, 'imageFile') }}" alt="{{comment.user.firstName }}">
                         </div>
                     </div>
                 {% else %}
@@ -62,6 +62,7 @@
                                 <div class="modal-box">
                                     <h3 class="font-bold text-lg">Prévenir l'utilisateur</h3>
                                     <form method="post" action="{{ path('app_admin_comment_disable', {id: comment.id}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('disable' ~ comment.id) }}">
                                         <textarea name="message" rows="4" required
                                                   class="textarea w-full mt-4"
                                                   placeholder="Ex : Merci de reformuler ton avis sans propos injurieux."></textarea>
@@ -75,6 +76,7 @@
                             </dialog>
                         {% else %}
                             <form method="post" action="{{ path('app_admin_comment_enable', {id: comment.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('enable' ~ comment.id) }}">
                                 <button type="submit" class="btn btn-secondary btn-sm btn-outline">Réactiver</button>
                             </form>
                         {% endif %}

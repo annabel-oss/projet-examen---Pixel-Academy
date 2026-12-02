@@ -78,10 +78,12 @@ final class AdminNewsController extends AbstractController
     #[Route('/admin/news/{id}/delete', name: 'app_admin_news_delete', methods: ['POST'])]
     public function delete(News $news, EntityManagerInterface $em): Response
     {
-        $em->remove($news);
-        $em->flush();
+        if ($this->isCsrfTokenValid('delete' . $news->getId(), $request->getPayload()->getString('_token'))) {
+            $em->remove($news);
+            $em->flush();
 
-        $this->addFlash('success', 'L\'actualité a bien été supprimée.');
+            $this->addFlash('success', 'L\'actualité a bien été supprimée.');
+        }
         return $this->redirectToRoute('app_admin_news');
     }
 }

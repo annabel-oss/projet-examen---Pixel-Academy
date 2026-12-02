@@ -27,23 +27,31 @@ final class AdminCommentController extends AbstractController
     #[Route('/admin/comment/{id}/disable', name: 'app_admin_comment_disable', methods: ['POST'])]
     public function disable(Comment $comment, Request $request, EntityManagerInterface $em): Response
     {
-        $comment->setIsActive(false);
-        $comment->setModerationMessage($request->request->getString('message'));
-        $em->flush();
+        if ($this->isCsrfTokenValid('disable' . $comment->getId(), $request->getPayload()->getString('_token'))) {
+            $comment->setIsActive(false);
+            $comment->setIsActive(false);
+            $comment->setModerationMessage($request->request->getString('message'));
+            $em->flush();
 
-        $this->addFlash('success', 'Commentaire désactivé, l\'utilisateur sera prévenu.');
-        return $this->redirectToRoute('app_admin_comment');
+            $this->addFlash('success', 'Commentaire désactivé, l\'utilisateur sera prévenu.');
+        }
+            return $this->redirectToRoute('app_admin_comment');
+
     }
     // Réactiver un commentaire (on efface le message)
     #[Route('/admin/comment/{id}/enable', name: 'app_admin_comment_enable', methods: ['POST'])]
     public function enable(Comment $comment, EntityManagerInterface $em): Response
     {
-        $comment->setIsActive(true);
-        $comment->setModerationMessage(null);
-        $em->flush();
+        if ($this->isCsrfTokenValid('enable' . $comment->getId(), $request->getPayload()->getString('_token'))) {
+            $comment->setIsActive(false);
+            $comment->setIsActive(true);
+            $comment->setModerationMessage(null);
+            $em->flush();
 
-        $this->addFlash('success', 'Commentaire réactivé.');
-        return $this->redirectToRoute('app_admin_comment');
-    }
+            $this->addFlash('success', 'Commentaire réactivé.');
+        }
+            return $this->redirectToRoute('app_admin_comment');
+        }
+
 }
 

@@ -31,6 +31,26 @@ final class CoursesController extends AbstractController
             'activeCategory' => null,
         ]);
     }
+    #[Route('/courses/category/{slug}', name: 'app_courses_category')]
+    public function coursesByCategory(CourseRepository $courseRepository, CategoryRepository $categoryRepository, string $slug): Response
+    {
+        $category = $categoryRepository->findOneBy(['slug' => $slug]);
+
+        if (!$category) {
+            throw $this->createNotFoundException('Cette catégorie n\'existe pas.');
+        }
+
+        $courses = $courseRepository->findBy([
+            'category' => $category,
+            'isPublished' => true,
+        ], ['createdAt' => 'DESC']);
+
+        return $this->render('courses/courses.html.twig', [
+            'courses' => $courses,
+            'categories' => $categoryRepository->findAll(),
+            'activeCategory' => $category,
+        ]);
+    }
 
     #[Route('/courses/{slug}', name: 'app_course')]
     public function course(
@@ -110,24 +130,5 @@ final class CoursesController extends AbstractController
             'moderationMessage' => $moderationMessage,
         ]);
     }
-    #[Route('/courses/category/{slug}', name: 'app_courses_category')]
-    public function coursesByCategory(CourseRepository $courseRepository, CategoryRepository $categoryRepository, string $slug): Response
-    {
-        $category = $categoryRepository->findOneBy(['slug' => $slug]);
 
-        if (!$category) {
-            throw $this->createNotFoundException('Cette catégorie n\'existe pas.');
-        }
-
-        $courses = $courseRepository->findBy([
-            'category' => $category,
-            'isPublished' => true,
-        ], ['createdAt' => 'DESC']);
-
-        return $this->render('courses/courses.html.twig', [
-            'courses' => $courses,
-            'categories' => $categoryRepository->findAll(),
-            'activeCategory' => $category,
-        ]);
-    }
 }
