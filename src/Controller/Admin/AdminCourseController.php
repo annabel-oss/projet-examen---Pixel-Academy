@@ -91,7 +91,7 @@ final class AdminCourseController extends AbstractController
         return $this->redirectToRoute('app_admin_course');
     }
 
-    // 5. Supprimer (POST seulement : un simple lien ne peut pas supprimer par accident)
+    // 5. Supprimer (POST seulement :lien ne peut pas supprimer)
     #[Route('/admin/course/{id}/delete', name: 'app_admin_course_delete', methods: ['POST'])]
     public function delete(Course $course, EntityManagerInterface $em): Response
     {

@@ -23,6 +23,9 @@ security:
             lazy: true
             user_checker: App\Security\UserChecker
             provider: app_user_provider
+            login_throttling:
+                max_attempts: 2
+                interval: '1 minutes'
             form_login:
                 login_path: app_login
                 check_path: app_login

@@ -32,8 +32,7 @@ class RegistrationFormType extends AbstractType
             ])
 
             ->add('plainPassword', RepeatedType::class, [
-                // instead of being set onto the object directly,
-                // this is read and encoded in the controller
+
                 'type'  => PasswordType::class,
                 'mapped' => false,
                 'invalid_message' => 'Les mots de passe ne correspondent pas',
